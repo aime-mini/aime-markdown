@@ -19,7 +19,7 @@ Annotate live on screen. Export to PDF or a single self-contained HTML file.
 [**Wiki**](https://github.com/aime-mini/aime-markdown/wiki) ·
 [**Report a bug**](https://github.com/aime-mini/aime-markdown/issues)
 
-<a href="https://www.buymeacoffee.com/linhphamdev" target="_blank"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=linhphamdev&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="48" /></a>
+<a href="https://ko-fi.com/D7L52CGGO5" target="_blank"><img height="36" src="https://storage.ko-fi.com/cdn/kofi2.png?v=6" alt="Buy Me a Coffee at ko-fi.com" /></a>
 
 <br />
 
@@ -334,4 +334,4 @@ the command line, building from source, architecture and troubleshooting.
 
 If Aime Markdown saves you time, you can support its development:
 
-<a href="https://www.buymeacoffee.com/linhphamdev" target="_blank"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=linhphamdev&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="48" /></a>
+<a href="https://ko-fi.com/D7L52CGGO5" target="_blank"><img height="36" src="https://storage.ko-fi.com/cdn/kofi2.png?v=6" alt="Buy Me a Coffee at ko-fi.com" /></a>
