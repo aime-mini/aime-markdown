@@ -19,6 +19,12 @@ Annotate live on screen. Export to PDF or a single self-contained HTML file.
 [**Wiki**](https://github.com/aime-mini/aime-markdown/wiki) ·
 [**Report a bug**](https://github.com/aime-mini/aime-markdown/issues)
 
+<a href="https://www.buymeacoffee.com/linhphamdev" target="_blank"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=linhphamdev&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="48" /></a>
+
+<br />
+
+<img src="docs/screenshots/01-read-light.png" alt="Aime Markdown in Read mode with the outline sidebar" width="900" />
+
 </div>
 
 ---
@@ -26,6 +32,7 @@ Annotate live on screen. Export to PDF or a single self-contained HTML file.
 ## Contents
 
 - [Why Aime Markdown](#why-aime-markdown)
+- [Screenshots](#screenshots)
 - [Download and install](#download-and-install)
 - [Feature tour](#feature-tour)
 - [Keyboard shortcuts](#keyboard-shortcuts)
@@ -47,20 +54,38 @@ Annotate live on screen. Export to PDF or a single self-contained HTML file.
 | **Share anywhere** | Export an A4 PDF or one self-contained `.html` file that opens in any browser. |
 | **Small and native** | One ~6 MB executable on Windows. No Electron, no runtime to install, per-user install with no admin rights. |
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/04-edit-mode.png" alt="Edit mode: format bar, editor and live preview" /><br /><sub><b>Edit</b>: format bar, editor and live preview side by side</sub></td>
+    <td width="50%"><img src="docs/screenshots/05-slash-menu.png" alt="The slash command menu with a preview" /><br /><sub><b>Writing help</b>: type <code>/</code> for a searchable menu with previews</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/02-read-alerts-table.png" alt="GitHub-style alerts and tables" /><br /><sub><b>Read</b>: alerts, tables, task lists, footnotes and more</sub></td>
+    <td width="50%"><img src="docs/screenshots/03-read-mermaid.png" alt="A Mermaid flowchart rendered in the document" /><br /><sub><b>Diagrams</b>: Mermaid renders right in the page</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/08-present-draw.png" alt="A presentation slide annotated with the drawing tools" /><br /><sub><b>Present + draw</b>: annotate slides live, nothing is ever saved</sub></td>
+    <td width="50%"><img src="docs/screenshots/06-read-dark.png" alt="Read mode in the dark theme" /><br /><sub><b>Dark theme</b> for late-night reading</sub></td>
+  </tr>
+</table>
+
 ## Download and install
 
 Get the latest build from the [**Releases page**](https://github.com/aime-mini/aime-markdown/releases/latest).
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| Windows 10 / 11 | `Aime Markdown Setup.exe` | Per-user installer, no admin rights. Registers `.md` files and the right-click menu. |
-| Windows 10 / 11 | `Aime Markdown.exe` | Portable, a single file. Register `.md` from **Settings** if you want it. |
-| macOS 11+ | `Aime Markdown.dmg` | Universal (Apple Silicon and Intel). Not notarized: right-click → **Open** the first time. |
+| Windows 10 / 11 | `Aime-Markdown-Setup.exe` | Per-user installer, no admin rights. Registers `.md` files and the right-click menu. |
+| Windows 10 / 11 | `Aime-Markdown.exe` | Portable, a single file. Register `.md` from **Settings** if you want it. |
+| macOS 11+ | `Aime-Markdown_<version>_universal.dmg` | Universal (Apple Silicon and Intel). Not notarized: right-click → **Open** the first time. |
 | Linux | `.AppImage`, `.deb`, `.rpm` | Needs WebKitGTK 4.1 (already present on most desktops). |
 
-> macOS and Linux packages are produced by the **Build** workflow
+> The macOS and Linux packages are built by the **Build** workflow
 > ([Actions tab](https://github.com/aime-mini/aime-markdown/actions/workflows/build.yml)) and have only been
 > type-checked locally, not run on those systems by the author. Please report anything that looks off.
+> The Windows binaries are not code-signed, so SmartScreen may warn: choose *More info → Run anyway*.
 
 ## Feature tour
 
@@ -251,7 +276,8 @@ npm run installer     # portable + installers: Setup.exe / .dmg / AppImage + .de
 ```
 
 Each OS builds its own installers. Without a Mac or a Linux machine, push a `v*` tag or start the **Build**
-workflow from the Actions tab: it builds all three platforms and attaches the installers to the run.
+workflow from the Actions tab: it builds all three platforms. A tag build also attaches the installers to the
+GitHub release for that tag; a manual run keeps them as artifacts of the run.
 
 Every `release` / `installer` build bumps the patch version first (1.0.1 → 1.0.2 …) in `tauri.conf.json`,
 `package.json` and `Cargo.toml` (`scripts/bump-version.js`). To change the major or minor number, edit
@@ -289,5 +315,23 @@ the command line, building from source, architecture and troubleshooting.
 
 ## Author
 
-**Linh Pham**, Solution Architect
-✉️ [duylinh191@gmail.com](mailto:duylinh191@gmail.com)
+<table>
+  <tr>
+    <td valign="top">
+      <h3>Linh Pham</h3>
+      <b>Solution Architect</b><br />
+      Creator and maintainer of Aime Markdown<br /><br />
+      <b>Available for custom projects</b>: software built to your requirements.
+    </td>
+    <td valign="top">
+      <b>Contact for work</b><br />
+      ✉️ Email: <a href="mailto:duylinh191@gmail.com">duylinh191@gmail.com</a><br />
+      💬 WhatsApp: <a href="https://wa.me/84356135162">+84 356 135 162</a><br />
+      🐙 GitHub: <a href="https://github.com/LinhPham191">@LinhPham191</a>
+    </td>
+  </tr>
+</table>
+
+If Aime Markdown saves you time, you can support its development:
+
+<a href="https://www.buymeacoffee.com/linhphamdev" target="_blank"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=linhphamdev&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="48" /></a>

@@ -4,14 +4,14 @@ Download from the [Releases page](https://github.com/aime-mini/aime-markdown/rel
 
 | Platform | File | Best for |
 | --- | --- | --- |
-| Windows 10 / 11 | `Aime Markdown Setup.exe` | Most people: installs per user, registers `.md` files |
-| Windows 10 / 11 | `Aime Markdown.exe` | Portable: one file, no install |
+| Windows 10 / 11 | `Aime-Markdown-Setup.exe` | Most people: installs per user, registers `.md` files |
+| Windows 10 / 11 | `Aime-Markdown.exe` | Portable: one file, no install |
 | macOS 11+ | `Aime Markdown.dmg` | Drag to Applications |
 | Linux | `.AppImage` / `.deb` / `.rpm` | Any desktop with WebKitGTK 4.1 |
 
 ## Windows: installer
 
-1. Run `Aime Markdown Setup.exe`. No administrator rights are needed.
+1. Run `Aime-Markdown-Setup.exe`. No administrator rights are needed.
 2. It installs into `%LOCALAPPDATA%\Aime Markdown` and:
    - registers the app for `.md` and `.markdown` files,
    - adds **Open with Aime Markdown** to the right-click menu (Windows 11: *Show more options*),
@@ -39,7 +39,7 @@ and keeps its settings. Windows will ask once again which app opens `.md`.
 
 ## Windows: portable
 
-1. Copy `Aime Markdown.exe` to a permanent folder, for example `C:\Users\<you>\Tools\`.
+1. Copy `Aime-Markdown.exe` to a permanent folder, for example `C:\Users\<you>\Tools\`.
 2. Open it, then **Settings** (gear icon) → **Register**. This adds “Open with” and the right-click entry.
 3. Click **Set as default app…** and pick *Aime Markdown* → **Always** if Windows asks.
 
