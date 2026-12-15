@@ -1,6 +1,7 @@
 # Builds Aime Markdown for Windows, macOS and Linux (a macOS build needs a
 # Mac, so it runs here). Start it from the Actions tab, or push a v* tag.
-# The installers are attached to the run as artifacts.
+# The installers are attached to the run as artifacts; a v* tag also attaches
+# them to the GitHub release for that tag.
 name: Build
 
 permissions:
