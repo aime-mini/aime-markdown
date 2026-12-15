@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Aime Markdown",
+  "mainBinaryName": "Aime Markdown",
+  "version": "1.0.25",
+  "identifier": "com.iodm.markdownviewer",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Aime Markdown",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 640,
+        "minHeight": 400,
+        "center": true,
+        "visible": false,
+        "dragDropEnabled": true,
+        "zoomHotkeysEnabled": false
+      }
+    ],
+    "security": {
+      "csp": null,
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "allow": [
+            "**"
+          ],
+          "requireLiteralLeadingDot": false
+        }
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "Linh Pham",
+    "copyright": "© 2026 Linh Pham",
+    "shortDescription": "Aime Markdown",
+    "longDescription": "Portable Markdown reader, editor and presenter. Author: Linh Pham, Solution Architect (duylinh191@gmail.com).",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "allowDowngrades": false,
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "./installer-hooks.nsh",
+        "template": "./installer-template.nsi"
+      }
+    }
+  }
+}

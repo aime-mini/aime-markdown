@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aime Markdown</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header id="toolbar">
+      <div class="group">
+        <button id="btn-toc" class="icon" title="Toggle outline (Ctrl+B)">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13" /></svg>
+        </button>
+        <button id="btn-open" class="icon" title="Open file (Ctrl+O)">
+          <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+        </button>
+      </div>
+      <div class="file-info">
+        <span id="file-dirty" class="dirty-dot" hidden></span>
+        <span id="file-name" class="file-name"></span>
+        <span id="file-dir" class="file-dir"></span>
+      </div>
+      <div class="group">
+        <div class="zoom" title="Zoom (Ctrl + mouse wheel)">
+          <button id="zoom-out" class="icon sm" title="Zoom out (Ctrl+−)">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+          </button>
+          <button id="zoom-level" title="Reset zoom (Ctrl+0)">100%</button>
+          <button id="zoom-in" class="icon sm" title="Zoom in (Ctrl++)">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </div>
+        <button id="btn-save" class="pill edit-only" title="Save (Ctrl+S)">Save</button>
+        <button id="btn-present" class="pill" title="Present as slides (F5)">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M10 8l4 2-4 2zM12 16v4M8 20h8" /></svg>
+          <span>Present</span>
+        </button>
+        <button id="btn-edit" class="pill" title="Toggle edit mode (Ctrl+E)">
+          <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" /></svg>
+          <span>Edit</span>
+        </button>
+        <button id="btn-theme" class="icon" title="Toggle light/dark theme">
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>
+        </button>
+        <button id="btn-draw" class="icon" title="Draw on screen (Ctrl+D). Drawings are never saved.">
+          <svg viewBox="0 0 24 24"><path d="M3 21l3.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11z" /><path d="M13.5 6.5l3 3" /></svg>
+        </button>
+        <button id="btn-pdf" class="icon" title="Export PDF (Ctrl+P)">
+          <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3" /></svg>
+        </button>
+        <button id="btn-html" class="icon" title="Export HTML (Ctrl+Shift+P)">
+          <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M10 12l-2 2.5 2 2.5M14 12l2 2.5-2 2.5" /></svg>
+        </button>
+        <button id="btn-about" class="icon" title="About">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+        </button>
+        <button id="btn-settings" class="icon" title="Settings: open .md files with this app">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>
+        </button>
+      </div>
+      <div id="progress"></div>
+    </header>
+
+    <div id="tabs" hidden>
+      <div id="tab-list"></div>
+      <button id="tab-new" title="Open file (Ctrl+O)">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+      </button>
+    </div>
+
+    <div id="banner" hidden>
+      <span>This file was changed outside the app.</span>
+      <button id="btn-reload" class="primary">Reload</button>
+      <button id="btn-keep">Keep my version</button>
+    </div>
+
+    <main id="layout">
+      <nav id="toc">
+        <div class="toc-head">
+          <div class="toc-title">On this page</div>
+          <div class="toc-actions">
+            <button id="toc-expand" title="Expand all">
+              <svg viewBox="0 0 24 24"><path d="M7 15l5 5 5-5M7 9l5-5 5 5" /></svg>
+            </button>
+            <button id="toc-collapse" title="Collapse all">
+              <svg viewBox="0 0 24 24"><path d="M7 20l5-5 5 5M7 4l5 5 5-5" /></svg>
+            </button>
+          </div>
+        </div>
+        <ul id="toc-list"></ul>
+      </nav>
+      <section id="editor-pane">
+        <div id="fmt-bar" role="toolbar" aria-label="Formatting">
+          <button class="fmt has-menu" data-menu="heading" title="Heading">
+            <svg viewBox="0 0 24 24"><path d="M5 5v14M15 5v14M5 12h10M18.5 15l1.5 1.5 1.5-1.5" /></svg>
+          </button>
+          <button class="fmt" data-fmt="bold" title="Bold (Ctrl+B)">
+            <svg viewBox="0 0 24 24"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z" /></svg>
+          </button>
+          <button class="fmt" data-fmt="italic" title="Italic (Ctrl+I)">
+            <svg viewBox="0 0 24 24"><path d="M18 5h-8M14 19H6M14.5 5l-5 14" /></svg>
+          </button>
+          <button class="fmt" data-fmt="strike" title="Strikethrough (Ctrl+Shift+X)">
+            <svg viewBox="0 0 24 24"><path d="M16 7.5A4 4 0 0 0 12 5c-2.5 0-4 1.4-4 3.2 0 1.2.7 2.1 2 2.8M4 12h16M8.3 16.5A4 4 0 0 0 12 19c2.5 0 4-1.4 4-3.2" /></svg>
+          </button>
+          <button class="fmt" data-fmt="code" title="Inline code (Ctrl+`)">
+            <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" /></svg>
+          </button>
+          <span class="fmt-sep"></span>
+          <button class="fmt" data-fmt="ul" title="Bullet list">
+            <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.5M4.5 12h.5M4.5 18h.5" /></svg>
+          </button>
+          <button class="fmt" data-fmt="ol" title="Numbered list">
+            <svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 4.5l1.5-1V9M3.5 14.5c.4-.7 2.6-.9 2.6.6 0 1-2.6 2-2.6 3.4h2.8" /></svg>
+          </button>
+          <button class="fmt" data-fmt="task" title="Checklist">
+            <svg viewBox="0 0 24 24"><path d="M11 7h9M11 17h9M3.5 7l1.8 1.8L8.5 5.5" /><rect x="3.5" y="14" width="5" height="5" rx="1" /></svg>
+          </button>
+          <button class="fmt" data-fmt="quote" title="Quote">
+            <svg viewBox="0 0 24 24"><path d="M4 5v14M9 8h11M9 12h11M9 16h7" /></svg>
+          </button>
+          <button class="fmt has-menu" data-menu="alert" title="Alert box (note, tip, warning…)">
+            <svg viewBox="0 0 24 24"><path d="M12 9v4M12 16.5h.01M10.3 4.2L2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z" /></svg>
+          </button>
+          <span class="fmt-sep"></span>
+          <button class="fmt" data-fmt="link" title="Link (Ctrl+K)">
+            <svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
+          </button>
+          <button class="fmt" data-fmt="image" title="Image from a file (or drop an image here)">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="8.5" cy="10" r="1.5" /><path d="M21 16l-5-5L5 19" /></svg>
+          </button>
+          <button class="fmt" data-fmt="table" title="Table (inside a table: tidy it up)">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M3 15h18M9 4v16M15 4v16" /></svg>
+          </button>
+          <button class="fmt" data-fmt="codeblock" title="Code block">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M10 9.5L7.5 12l2.5 2.5M14 9.5l2.5 2.5-2.5 2.5" /></svg>
+          </button>
+          <button class="fmt" data-fmt="math" title="Formula (LaTeX)">
+            <svg viewBox="0 0 24 24"><path d="M18 5H6l6 7-6 7h12" /></svg>
+          </button>
+          <button class="fmt has-menu wide" data-menu="diagram" title="Insert a Mermaid diagram">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="7" height="5" rx="1" /><rect x="14" y="15.5" width="7" height="5" rx="1" /><path d="M6.5 8.5V18h7.5" /></svg>
+            <span>Diagram</span>
+          </button>
+          <span class="fmt-spacer"></span>
+          <button id="fmt-problems" class="fmt wide" data-fmt="problems" title="Go to the next problem" hidden></button>
+          <button id="fmt-help" class="fmt" title="Syntax help (F1)">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4M12 17h.01" /></svg>
+          </button>
+        </div>
+        <div id="fmt-menu" class="fmt-menu" hidden></div>
+      </section>
+      <div id="divider" title="Drag to resize · Double-click to reset to 50/50"></div>
+      <section id="preview-pane"><article id="preview" class="markdown-body"></article></section>
+    </main>
+
+    <aside id="help" hidden>
+      <div class="help-head">
+        <div class="help-top">
+          <b>Syntax help</b>
+          <button class="help-close" title="Close (Esc)">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <input class="help-search" type="search" placeholder="Search: table, link, flowchart, gantt…" spellcheck="false" />
+        <div class="help-tip">
+          In the editor: type <kbd>/</kbd> to insert anything, <kbd>Ctrl</kbd>+<kbd>Space</kbd> for suggestions.
+          Mistakes are underlined; hover them for a fix.
+        </div>
+      </div>
+      <div class="help-list"></div>
+    </aside>
+
+    <div id="drop-overlay"><div>Drop .md files to open them</div></div>
+
+    <div id="presenter" hidden>
+      <div id="stage">
+        <div id="slide"><div id="slide-content" class="markdown-body"></div></div>
+      </div>
+      <div id="slide-num"></div>
+      <div id="slide-progress"></div>
+      <button id="slide-draw" title="Draw on screen (Ctrl+D). Drawings are never saved.">
+        <svg viewBox="0 0 24 24"><path d="M3 21l3.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11z" /><path d="M13.5 6.5l3 3" /></svg>
+      </button>
+      <button id="slide-exit" title="Exit (Esc)">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+
+    <div id="ink-palette" hidden>
+      <div id="ink-grip" title="Drag to move · Double-click to reset position">
+        <svg viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" /></svg>
+      </div>
+      <button data-tool="pen" title="Pen">
+        <svg viewBox="0 0 24 24"><path d="M3 21l3.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11z" /></svg>
+      </button>
+      <button data-tool="highlighter" title="Highlighter">
+        <svg viewBox="0 0 24 24"><path d="M9 11l-5 5v4h4l5-5M9 11l6-6 4 4-6 6M9 11l4 4" /></svg>
+      </button>
+      <button data-tool="ellipse" title="Circle / ellipse">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="7" /></svg>
+      </button>
+      <button data-tool="rect" title="Rectangle">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /></svg>
+      </button>
+      <button data-tool="arrow" title="Arrow">
+        <svg viewBox="0 0 24 24"><path d="M5 19L19 5M10 5h9v9" /></svg>
+      </button>
+      <button data-tool="eraser" title="Eraser (click a drawing to remove it)">
+        <svg viewBox="0 0 24 24"><path d="M7 21h10M5 15l9-9 5 5-9 9H8z" /></svg>
+      </button>
+      <span class="sep"></span>
+      <button class="swatch" data-color="#ef4444" style="--c: #ef4444" title="Red"></button>
+      <button class="swatch" data-color="#f59e0b" style="--c: #f59e0b" title="Orange"></button>
+      <button class="swatch" data-color="#22c55e" style="--c: #22c55e" title="Green"></button>
+      <button class="swatch" data-color="#3b82f6" style="--c: #3b82f6" title="Blue"></button>
+      <button class="swatch" data-color="#111827" style="--c: #111827" title="Black"></button>
+      <button class="swatch" data-color="#ffffff" style="--c: #ffffff" title="White"></button>
+      <span class="sep"></span>
+      <button id="ink-undo" title="Undo (Ctrl+Z)">
+        <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg>
+      </button>
+      <button id="ink-clear" class="text" title="Clear all drawings: the page and every slide (Delete, or Ctrl+Shift+D anytime)">Clear</button>
+      <button id="ink-min" title="Minimize / expand toolbar">
+        <svg class="shrink" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+        <svg class="grow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+      </button>
+      <button id="ink-close" title="Stop drawing (Esc)">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+
+    <dialog id="about">
+      <div class="about-head">
+        <div class="about-logo">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M6.5 15V9l2.5 3 2.5-3v6M16 9v5.5M14 12.5l2 2 2-2" /></svg>
+        </div>
+        <div>
+          <h2>Aime Markdown</h2>
+          <div id="about-version" class="muted"></div>
+        </div>
+      </div>
+      <p class="muted">A fast, portable Markdown reader, editor and presenter for Windows, macOS and Linux.</p>
+      <div class="author">
+        <div class="author-label">Author</div>
+        <div class="author-name">Linh Pham</div>
+        <div class="author-role">Solution Architect</div>
+        <a id="about-email" href="#">duylinh191@gmail.com</a>
+      </div>
+      <p class="hint">© 2026 Linh Pham. All rights reserved.</p>
+      <form method="dialog" class="row end"><button autofocus>Close</button></form>
+    </dialog>
+
+    <dialog id="settings">
+      <h2>Open .md files with Aime Markdown</h2>
+      <p id="assoc-status" class="status"></p>
+      <ol>
+        <li data-os="windows linux">
+          <span data-os="windows">
+            Click <b>Register</b> to add Aime Markdown to "Open with" and an
+            <b>Open with Aime Markdown</b> item to the right-click menu. Writes to your user registry
+            only (HKCU), no admin rights needed.
+          </span>
+          <span data-os="linux">
+            Click <b>Register</b> to add Aime Markdown to your app menu and to "Open With" for
+            Markdown files (for your user only). Not needed if you installed the .deb or .rpm package.
+          </span>
+          <div class="row">
+            <button id="btn-register" class="primary">Register</button>
+            <button id="btn-unregister">Unregister</button>
+          </div>
+        </li>
+        <li>
+          Click the button below to make double-clicking a .md file open it here.
+          <span data-os="windows">If Windows asks, pick <b>Aime Markdown</b> and click <b>Always</b>.</span>
+          <div class="row"><button id="btn-default">Set as default app…</button></div>
+        </li>
+      </ol>
+      <p id="assoc-manual" class="hint" hidden>
+        <span data-os="macos">
+          It did not work? In Finder, select a .md file, choose <b>File › Get Info</b>, pick
+          <b>Aime Markdown</b> under <b>Open with</b> and click <b>Change All…</b>
+        </span>
+        <span data-os="linux">
+          It did not work? In your file manager, right-click a .md file, choose <b>Open With</b> (or
+          <b>Properties › Open With</b>), pick <b>Aime Markdown</b> and set it as default.
+        </span>
+      </p>
+      <p class="hint" data-os="windows">If you move the .exe to another folder, come back here and click Register again.</p>
+      <p class="hint" data-os="linux">If you move the app to another folder, come back here and click Register again.</p>
+      <form method="dialog" class="row end"><button>Close</button></form>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
